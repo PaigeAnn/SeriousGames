@@ -27,6 +27,8 @@ public class CatBehaviorScript : MonoBehaviour
 
     public GameObject panel;
 
+    ZoomScript zoomManager;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -39,6 +41,8 @@ public class CatBehaviorScript : MonoBehaviour
         hungerLevel = hungerNeed;
         thirstLevel = thirstNeed;
         affectionLevel = affectionNeed;
+
+        zoomManager = GameObject.FindWithTag("ZoomManager").GetComponent<ZoomScript>();
 
         StartCoroutine(Decrement());
         //Debug.Log(groomingNeed + ": " + groomingLevel);
@@ -60,13 +64,17 @@ public class CatBehaviorScript : MonoBehaviour
 
     public void Activate()
     {
-        Debug.Log("Activate");
-        panel.SetActive(true);
+        if(!zoomManager.isZoomed)
+        {
+            Debug.Log("Activate");
+            panel.SetActive(true);
+        }
+
     }
     public void Deactivate()
     {
-        Debug.Log("Deactivate");
-        panel.SetActive(false);
+            Debug.Log("Deactivate");
+            panel.SetActive(false);
     }
 
     IEnumerator Decrement()
@@ -83,10 +91,10 @@ public class CatBehaviorScript : MonoBehaviour
             thirstBar.fillAmount = (float)thirstLevel / thirstNeed;
             affectionBar.fillAmount = (float)affectionLevel / affectionNeed;
 
-            Debug.Log(groomingNeed + ": " + groomingLevel);
-            Debug.Log(hungerNeed + ": " + hungerLevel);
-            Debug.Log(thirstNeed + ": " + thirstLevel);
-            Debug.Log(affectionNeed + ": " + affectionLevel);
+            //Debug.Log(groomingNeed + ": " + groomingLevel);
+            //Debug.Log(hungerNeed + ": " + hungerLevel);
+            //Debug.Log(thirstNeed + ": " + thirstLevel);
+            //Debug.Log(affectionNeed + ": " + affectionLevel);
 
             yield return new WaitForSeconds(5.0f);
         }
@@ -97,7 +105,7 @@ public class CatBehaviorScript : MonoBehaviour
         {
             hungerLevel = hungerNeed;
             hungerBar.fillAmount = 1f;
-            Debug.Log(hungerNeed + ": " + hungerLevel);
+            //Debug.Log(hungerNeed + ": " + hungerLevel);
         }
     }
 
@@ -107,7 +115,7 @@ public class CatBehaviorScript : MonoBehaviour
         {
             thirstLevel = thirstNeed;
             thirstBar.fillAmount = 1f;
-            Debug.Log(thirstNeed + ": " + thirstLevel);
+            //Debug.Log(thirstNeed + ": " + thirstLevel);
         }
     }
     
@@ -117,7 +125,7 @@ public class CatBehaviorScript : MonoBehaviour
         {
             groomingLevel = groomingNeed;
             groomingBar.fillAmount = 1f; 
-            Debug.Log(groomingNeed + ": " + groomingLevel);
+            //Debug.Log(groomingNeed + ": " + groomingLevel);
         }
     }
 
@@ -127,7 +135,7 @@ public class CatBehaviorScript : MonoBehaviour
         {
             affectionLevel = affectionNeed;
             affectionBar.fillAmount = 1f;
-            Debug.Log(affectionNeed + ": " + affectionLevel);
+            //Debug.Log(affectionNeed + ": " + affectionLevel);
         }
     }
 }

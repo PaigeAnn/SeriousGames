@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - Cat
+  - ZoomManager
   layers:
   - Default
   - TransparentFX
