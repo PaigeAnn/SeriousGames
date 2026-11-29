@@ -27,6 +27,24 @@ public class CatBehaviorScript : MonoBehaviour
 
     public GameObject panel;
 
+    public bool hungryCat;
+    public bool thirstyCat;
+    public bool groomCat;
+    public bool loveCat;
+
+    public Transform hungryCatWay;
+    public Transform thirstyCatWay;
+    public Transform groomCatWay;
+    public Transform loveCatWay;
+
+    Transform currentDestination;
+
+    //public Animator anim;
+
+    public float speed = 3.0f;
+    public float distance = 1.0f;
+    public float startTime;
+    public GameObject barPanel;
     ZoomScript zoomManager;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -50,16 +68,55 @@ public class CatBehaviorScript : MonoBehaviour
         //Debug.Log(thirstNeed + ": " + thirstLevel);
         //Debug.Log(affectionNeed + ": " + affectionLevel);
 
+        hungryCat = false;
+        thirstyCat = false;
+        groomCat = false;
+        loveCat = false;
+        barPanel.SetActive(false);
+        ChooseDestination();
+
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (currentDestination != null)
+        {
+            transform.position = Vector3.MoveTowards(
+                transform.position,
+                currentDestination.position,
+                speed * Time.deltaTime
+            );
+        }
 
-        //Debug.Log(groomingNeed + ": " + groomingLevel);
-        //Debug.Log(hungerNeed + ": " + hungerLevel);
-        //Debug.Log(thirstNeed + ": " + thirstLevel);
-        //Debug.Log(affectionNeed + ": " + affectionLevel);
+        if (hungerLevel == 0 && thirstLevel == 0 &&  affectionLevel == 0 && groomingLevel == 0)
+        {
+            WaitForSeconds waitForSeconds = new WaitForSeconds(10);
+            
+            this.gameObject.SetActive(false);
+        }
+    }
+
+    void ChooseDestination()
+    {
+        int lowestNeed = Mathf.Min(hungerLevel, thirstLevel, groomingLevel, affectionLevel);
+
+        if (hungerLevel == lowestNeed)
+        {
+            currentDestination = hungryCatWay;
+        }
+        else if (thirstLevel == lowestNeed)
+        {
+            currentDestination = thirstyCatWay;
+        }
+        else if (groomingLevel == lowestNeed)
+        {
+            currentDestination = groomCatWay;
+        }
+        else if (affectionLevel == lowestNeed)
+        {
+            currentDestination = loveCatWay;
+        }
     }
 
     public void Activate()
@@ -91,6 +148,8 @@ public class CatBehaviorScript : MonoBehaviour
             thirstBar.fillAmount = (float)thirstLevel / thirstNeed;
             affectionBar.fillAmount = (float)affectionLevel / affectionNeed;
 
+            ChooseDestination();
+
             //Debug.Log(groomingNeed + ": " + groomingLevel);
             //Debug.Log(hungerNeed + ": " + hungerLevel);
             //Debug.Log(thirstNeed + ": " + thirstLevel);
@@ -106,6 +165,7 @@ public class CatBehaviorScript : MonoBehaviour
             hungerLevel = hungerNeed;
             hungerBar.fillAmount = 1f;
             //Debug.Log(hungerNeed + ": " + hungerLevel);
+            ChooseDestination();
         }
     }
 
@@ -116,6 +176,7 @@ public class CatBehaviorScript : MonoBehaviour
             thirstLevel = thirstNeed;
             thirstBar.fillAmount = 1f;
             //Debug.Log(thirstNeed + ": " + thirstLevel);
+            ChooseDestination();
         }
     }
     
@@ -124,8 +185,9 @@ public class CatBehaviorScript : MonoBehaviour
         if (groomingLevel != groomingNeed)
         {
             groomingLevel = groomingNeed;
-            groomingBar.fillAmount = 1f; 
+            groomingBar.fillAmount = 1f;
             //Debug.Log(groomingNeed + ": " + groomingLevel);
+            ChooseDestination();
         }
     }
 
@@ -136,6 +198,8 @@ public class CatBehaviorScript : MonoBehaviour
             affectionLevel = affectionNeed;
             affectionBar.fillAmount = 1f;
             //Debug.Log(affectionNeed + ": " + affectionLevel);
+            ChooseDestination();
+
         }
     }
 }
