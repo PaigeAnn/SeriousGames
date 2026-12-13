@@ -31,11 +31,22 @@ public class CatBehaviorScript : MonoBehaviour
     public bool thirstyCat;
     public bool groomCat;
     public bool loveCat;
+    public bool isMeowing = false;
 
     public Transform hungryCatWay;
     public Transform thirstyCatWay;
     public Transform groomCatWay;
     public Transform loveCatWay;
+
+  /*  public AudioClip hungry;
+    public AudioClip thirsty;
+    public AudioClip groom;
+    public AudioClip love;
+    public AudioClip hiss;
+    public AudioClip purr;
+
+    public AudioSource audioManager;
+  */
 
     Transform currentDestination;
 
@@ -103,19 +114,43 @@ public class CatBehaviorScript : MonoBehaviour
 
         if (hungerLevel == lowestNeed)
         {
+           /* if (!isMeowing)
+            {
+                isMeowing = true;
+                // play audio here
+                audioManager.PlayOneShot(hungry);
+            } */
             currentDestination = hungryCatWay;
         }
         else if (thirstLevel == lowestNeed)
         {
+          /*  if (!isMeowing)
+            {
+                isMeowing = true;
+                // play audio here
+                audioManager.PlayOneShot(thirsty);
+            } */
             currentDestination = thirstyCatWay;
         }
         else if (groomingLevel == lowestNeed)
         {
+          /*  if (!isMeowing)
+            {
+                isMeowing = true;
+                // play audio here
+                audioManager.PlayOneShot(groom);
+            } */
             currentDestination = groomCatWay;
         }
         else if (affectionLevel == lowestNeed)
         {
-            currentDestination = loveCatWay;
+           /* if (!isMeowing)
+            {
+                isMeowing = true;
+                // play audio here
+                audioManager.PlayOneShot(love);
+            }
+            currentDestination = loveCatWay; */
         }
     }
 

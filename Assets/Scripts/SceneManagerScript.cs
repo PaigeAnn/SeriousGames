@@ -4,7 +4,9 @@ using UnityEngine.SceneManagement;
 
 public class SceneManagerScript : MonoBehaviour
 {
+    //click sound
     // Load Main Gameplay
+
     public void Main()
     {
         SceneManager.LoadScene("MainMenu");
@@ -13,7 +15,7 @@ public class SceneManagerScript : MonoBehaviour
     // Load Main Gameplay
     public void Play()
     {
-        SceneManager.LoadScene("SampleScene");
+        SceneManager.LoadScene("GameScene");
     }
 
     // Load Main Gameplay
@@ -31,6 +33,7 @@ public class SceneManagerScript : MonoBehaviour
     //Ends Program
     public void Quit()
     {
+        
         Application.Quit();
         Debug.Log("Quiting Game");
     }
