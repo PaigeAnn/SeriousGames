@@ -38,7 +38,7 @@ public class CatBehaviorScript : MonoBehaviour
     public Transform groomCatWay;
     public Transform loveCatWay;
 
-  /*  public AudioClip hungry;
+    public AudioClip hungry;
     public AudioClip thirsty;
     public AudioClip groom;
     public AudioClip love;
@@ -46,7 +46,7 @@ public class CatBehaviorScript : MonoBehaviour
     public AudioClip purr;
 
     public AudioSource audioManager;
-  */
+  
 
     Transform currentDestination;
 
@@ -103,6 +103,7 @@ public class CatBehaviorScript : MonoBehaviour
         if (hungerLevel == 0 && thirstLevel == 0 &&  affectionLevel == 0 && groomingLevel == 0)
         {
             WaitForSeconds waitForSeconds = new WaitForSeconds(10);
+            audioManager.PlayOneShot(hiss);
             
             this.gameObject.SetActive(false);
         }
@@ -114,43 +115,43 @@ public class CatBehaviorScript : MonoBehaviour
 
         if (hungerLevel == lowestNeed)
         {
-           /* if (!isMeowing)
-            {
-                isMeowing = true;
-                // play audio here
-                audioManager.PlayOneShot(hungry);
-            } */
+             if (!isMeowing)
+             {
+                 isMeowing = true;
+                 // play audio here
+                 audioManager.PlayOneShot(hungry);
+             } 
             currentDestination = hungryCatWay;
         }
         else if (thirstLevel == lowestNeed)
         {
-          /*  if (!isMeowing)
-            {
-                isMeowing = true;
-                // play audio here
-                audioManager.PlayOneShot(thirsty);
-            } */
+             if (!isMeowing)
+              {
+                  isMeowing = true;
+                  // play audio here
+                  audioManager.PlayOneShot(thirsty);
+              }
             currentDestination = thirstyCatWay;
         }
         else if (groomingLevel == lowestNeed)
         {
-          /*  if (!isMeowing)
-            {
-                isMeowing = true;
-                // play audio here
-                audioManager.PlayOneShot(groom);
-            } */
+              if (!isMeowing)
+              {
+                  isMeowing = true;
+                  // play audio here
+                  audioManager.PlayOneShot(groom);
+              } 
             currentDestination = groomCatWay;
         }
         else if (affectionLevel == lowestNeed)
         {
-           /* if (!isMeowing)
-            {
-                isMeowing = true;
-                // play audio here
-                audioManager.PlayOneShot(love);
-            }
-            currentDestination = loveCatWay; */
+             if (!isMeowing)
+             {
+                 isMeowing = true;
+                 // play audio here
+                 audioManager.PlayOneShot(love);
+             }
+                currentDestination = loveCatWay; 
         }
     }
 
@@ -199,6 +200,7 @@ public class CatBehaviorScript : MonoBehaviour
         {
             hungerLevel = hungerNeed;
             hungerBar.fillAmount = 1f;
+            isMeowing = false;
             //Debug.Log(hungerNeed + ": " + hungerLevel);
             ChooseDestination();
         }
@@ -210,6 +212,7 @@ public class CatBehaviorScript : MonoBehaviour
         {
             thirstLevel = thirstNeed;
             thirstBar.fillAmount = 1f;
+            isMeowing = false;
             //Debug.Log(thirstNeed + ": " + thirstLevel);
             ChooseDestination();
         }
@@ -221,6 +224,7 @@ public class CatBehaviorScript : MonoBehaviour
         {
             groomingLevel = groomingNeed;
             groomingBar.fillAmount = 1f;
+            isMeowing = false;
             //Debug.Log(groomingNeed + ": " + groomingLevel);
             ChooseDestination();
         }
@@ -232,6 +236,7 @@ public class CatBehaviorScript : MonoBehaviour
         {
             affectionLevel = affectionNeed;
             affectionBar.fillAmount = 1f;
+            isMeowing = false;
             //Debug.Log(affectionNeed + ": " + affectionLevel);
             ChooseDestination();
 
