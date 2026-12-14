@@ -103,12 +103,12 @@ TextureImporter:
       name: cat_idle-6_0
       rect:
         serializedVersion: 2
-        x: 111
-        y: 73
-        width: 240
-        height: 376
+        x: 0
+        y: 58
+        width: 512
+        height: 454
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 2cedc8b1ee54cbb4bb8ecf38ed4e0af2
     internalID: 0
     vertices: []
     indices: 

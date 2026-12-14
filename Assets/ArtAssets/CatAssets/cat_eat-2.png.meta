@@ -103,12 +103,12 @@ TextureImporter:
       name: cat_eat-2_0
       rect:
         serializedVersion: 2
-        x: 159
-        y: 57
-        width: 219
-        height: 215
+        x: 0
+        y: 58
+        width: 512
+        height: 454
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 8679da0c6a86e9040920e4359fd654c1
     internalID: 0
     vertices: []
     indices: 

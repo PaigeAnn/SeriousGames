@@ -50,7 +50,7 @@ public class CatBehaviorScript : MonoBehaviour
 
     Transform currentDestination;
 
-    //public Animator anim;
+    public Animator anim;
 
     public float speed = 3.0f;
     public float distance = 1.0f;
@@ -84,6 +84,9 @@ public class CatBehaviorScript : MonoBehaviour
         groomCat = false;
         loveCat = false;
         barPanel.SetActive(false);
+
+       
+
         ChooseDestination();
 
     }
@@ -98,6 +101,8 @@ public class CatBehaviorScript : MonoBehaviour
                 currentDestination.position,
                 speed * Time.deltaTime
             );
+
+            anim.SetBool("Walk", true); //set anim with speed? use int, doesn't work as is
         }
 
         if (hungerLevel == 0 && thirstLevel == 0 &&  affectionLevel == 0 && groomingLevel == 0)
@@ -111,49 +116,59 @@ public class CatBehaviorScript : MonoBehaviour
 
     void ChooseDestination()
     {
+
         int lowestNeed = Mathf.Min(hungerLevel, thirstLevel, groomingLevel, affectionLevel);
 
         if (hungerLevel == lowestNeed)
         {
+            //anim.SetBool("Eat", false);
              if (!isMeowing)
              {
                  isMeowing = true;
                  // play audio here
-                 audioManager.PlayOneShot(hungry);
+                 audioManager.PlayOneShot(hungry);   
              } 
             currentDestination = hungryCatWay;
+            
         }
         else if (thirstLevel == lowestNeed)
         {
+            //anim.SetBool("Drink", false);
              if (!isMeowing)
-              {
+             {
                   isMeowing = true;
                   // play audio here
                   audioManager.PlayOneShot(thirsty);
-              }
+             }
             currentDestination = thirstyCatWay;
+            
         }
         else if (groomingLevel == lowestNeed)
         {
+            //anim.SetBool("Groom", false);
               if (!isMeowing)
               {
                   isMeowing = true;
                   // play audio here
-                  audioManager.PlayOneShot(groom);
+                  audioManager.PlayOneShot(groom); 
               } 
             currentDestination = groomCatWay;
+            
         }
         else if (affectionLevel == lowestNeed)
         {
+            //anim.SetBool("Affect", false);
              if (!isMeowing)
              {
                  isMeowing = true;
                  // play audio here
                  audioManager.PlayOneShot(love);
              }
-                currentDestination = loveCatWay; 
+                currentDestination = loveCatWay;
+          
         }
-    }
+
+    } //perma locks animation
 
     public void Activate()
     {
@@ -174,6 +189,9 @@ public class CatBehaviorScript : MonoBehaviour
     {
         while (true)
         {
+            anim.SetBool("Walk", false);
+            anim.SetBool("Idle", true); //only way I have found to make them sit
+
             if (groomingLevel != 0) groomingLevel -= 1;
             if (hungerLevel != 0) hungerLevel -= 1;
             if (thirstLevel != 0) thirstLevel -= 1;
@@ -183,6 +201,7 @@ public class CatBehaviorScript : MonoBehaviour
             hungerBar.fillAmount = (float)hungerLevel / hungerNeed;
             thirstBar.fillAmount = (float)thirstLevel / thirstNeed;
             affectionBar.fillAmount = (float)affectionLevel / affectionNeed;
+
 
             ChooseDestination();
 
@@ -194,52 +213,75 @@ public class CatBehaviorScript : MonoBehaviour
             yield return new WaitForSeconds(5.0f);
         }
     }
+
+    //dosn't work, trigger maybe, of switched off to soon?
     public void Feed()
     {
+        
+        anim.SetBool("Eat", true);
+
         if (hungerLevel != hungerNeed)
         {
             hungerLevel = hungerNeed;
             hungerBar.fillAmount = 1f;
             isMeowing = false;
+            anim.SetBool("Eat", false);
             //Debug.Log(hungerNeed + ": " + hungerLevel);
             ChooseDestination();
         }
+        
     }
 
     public void Water()
     {
+
+        
+        anim.SetBool("Drink", true);
+        
         if (thirstLevel != thirstNeed)
         {
             thirstLevel = thirstNeed;
             thirstBar.fillAmount = 1f;
             isMeowing = false;
+            anim.SetBool("Drink", false);
             //Debug.Log(thirstNeed + ": " + thirstLevel);
             ChooseDestination();
         }
+        
     }
     
     public void Groom()
     {
+        
+        anim.SetBool("Groom", true);
+
         if (groomingLevel != groomingNeed)
         {
             groomingLevel = groomingNeed;
             groomingBar.fillAmount = 1f;
             isMeowing = false;
+            anim.SetBool("Groom", false);
             //Debug.Log(groomingNeed + ": " + groomingLevel);
             ChooseDestination();
         }
+        
     }
 
     public void Love()
     {
+
+        anim.SetBool("Affect", true);
+
         if (affectionLevel != affectionNeed)
         {
             affectionLevel = affectionNeed;
             affectionBar.fillAmount = 1f;
             isMeowing = false;
+            anim.SetBool("Affect", false);
             //Debug.Log(affectionNeed + ": " + affectionLevel);
             ChooseDestination();
 
         }
+        
     }
 }
