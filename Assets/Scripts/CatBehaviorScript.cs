@@ -52,6 +52,7 @@ public class CatBehaviorScript : MonoBehaviour
     Transform currentDestination;
 
     public Animator anim;
+    public SpriteRenderer spriteRenderer;
 
     public float speed = 3.0f;
     public float distance = 1.0f;
@@ -62,10 +63,10 @@ public class CatBehaviorScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        groomingNeed = Random.Range(1, 10);
-        hungerNeed = Random.Range(1, 10);
-        thirstNeed = Random.Range(1, 10);
-        affectionNeed = Random.Range(1, 10);
+        groomingNeed = Random.Range(3, 10);
+        hungerNeed = Random.Range(3, 10);
+        thirstNeed = Random.Range(3, 10);
+        affectionNeed = Random.Range(3, 10);
 
         groomingLevel = groomingNeed;
         hungerLevel = hungerNeed;
@@ -105,7 +106,14 @@ public class CatBehaviorScript : MonoBehaviour
                 currentDestination.position,
                 speed * Time.deltaTime
             );
-
+            if (currentDestination.position.x < transform.position.x)
+            {
+                spriteRenderer.flipX = false;
+            }
+            else if (currentDestination.position.x > transform.position.x)
+            {
+                spriteRenderer.flipX = true;
+            }
             anim.SetBool("IsWalking", true);
         }
 
@@ -138,6 +146,7 @@ public class CatBehaviorScript : MonoBehaviour
             anim.SetBool("Groom", true);
         }
     }
+
 
     void ChooseDestination()
     {
